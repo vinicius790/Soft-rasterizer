@@ -1,0 +1,157 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug + tests",
+      "binaryDir": "${sourceDir}/build/presets/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "RASTER_ENABLE_WARNINGS": "ON",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "binaryDir": "${sourceDir}/build/presets/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "RASTER_ENABLE_WARNINGS": "ON",
+        "BUILD_TESTING": "ON"
+      }
+    },
+    {
+      "name": "asan",
+      "displayName": "Debug + AddressSanitizer + UBSan",
+      "inherits": "debug",
+      "binaryDir": "${sourceDir}/build/presets/asan",
+      "cacheVariables": {
+        "RASTER_ENABLE_SANITIZERS": "ON"
+      }
+    },
+    {
+      "name": "benchmark",
+      "displayName": "Release + benchmark tool",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/presets/benchmark",
+      "cacheVariables": {
+        "RASTER_BUILD_BENCHMARKS": "ON"
+      }
+    },
+    {
+      "name": "meshoptimizer",
+      "displayName": "Release + optional meshoptimizer",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/presets/meshoptimizer",
+      "cacheVariables": {
+        "RASTER_ENABLE_MESHOPTIMIZER": "ON",
+        "RASTER_MESHOPTIMIZER_FETCHCONTENT": "ON"
+      }
+    },
+    {
+      "name": "tsan",
+      "displayName": "Debug + ThreadSanitizer",
+      "inherits": "debug",
+      "binaryDir": "${sourceDir}/build/presets/tsan",
+      "cacheVariables": {
+        "RASTER_ENABLE_THREAD_SANITIZER": "ON"
+      }
+    },
+    {
+      "name": "fuzz",
+      "displayName": "Clang + libFuzzer OBJ/JSON/image",
+      "binaryDir": "${sourceDir}/build/presets/fuzz",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "RASTER_BUILD_FUZZERS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan"
+    },
+    {
+      "name": "benchmark",
+      "configurePreset": "benchmark"
+    },
+    {
+      "name": "meshoptimizer",
+      "configurePreset": "meshoptimizer"
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan"
+    },
+    {
+      "name": "fuzz",
+      "configurePreset": "fuzz"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "benchmark",
+      "configurePreset": "benchmark",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "meshoptimizer",
+      "configurePreset": "meshoptimizer",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "tsan",
+      "configurePreset": "tsan",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "fuzz",
+      "configurePreset": "fuzz",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

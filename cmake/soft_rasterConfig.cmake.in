@@ -1,0 +1,8 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+if(@RASTER_ENABLE_MESHOPTIMIZER_CONFIG@)
+  find_dependency(meshoptimizer 1.3 CONFIG)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/raster_core_targets.cmake")

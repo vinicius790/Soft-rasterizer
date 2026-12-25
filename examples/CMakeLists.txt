@@ -1,0 +1,13 @@
+if(RASTER_BUILD_DEMO)
+  add_executable(soft_raster basic_demo.cpp)
+  target_link_libraries(soft_raster PRIVATE raster::core)
+  raster_enable_target_warnings(soft_raster)
+  install(TARGETS soft_raster RUNTIME DESTINATION bin)
+endif()
+
+if(RASTER_BUILD_EXAMPLES)
+  add_executable(soft_raster_pbr_demo pbr_demo.cpp)
+  target_link_libraries(soft_raster_pbr_demo PRIVATE raster::core)
+  raster_enable_target_warnings(soft_raster_pbr_demo)
+  install(TARGETS soft_raster_pbr_demo RUNTIME DESTINATION bin)
+endif()

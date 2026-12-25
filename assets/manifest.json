@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "purpose": "Integrity inventory for deterministic, redistributable project sample assets.",
+  "entries": [
+    {
+      "path": "assets/README.md",
+      "size_bytes": 3187,
+      "sha256": "2c67db1120bdc179a4a07df380dee39af01f39d5ff80bd2551f55fc85f021fe1"
+    },
+    {
+      "path": "assets/checker.png",
+      "size_bytes": 414,
+      "sha256": "da576b5bffa81fde1fe3605a534e693ae78e9235fea59d9bdb53820631509b3a"
+    },
+    {
+      "path": "assets/cube.obj",
+      "size_bytes": 833,
+      "sha256": "ccc46f26d92b4d1bab9a906b7a437bfdddc4efe0f5b2a0d5f9c2fa652e352d5d"
+    },
+    {
+      "path": "assets/materials/blue_enamel/base_color_srgb.png",
+      "size_bytes": 300781,
+      "sha256": "e662379efd31c8845f3a26b9de8550479e9e78b7fe81d5a71adf1b535e4de627"
+    },
+    {
+      "path": "assets/materials/blue_enamel/emissive_srgb.png",
+      "size_bytes": 3129,
+      "sha256": "87658cfaf8e619d7f15fe7179e5874c38663d3254302928d9c1e7eaacee0a9f4"
+    },
+    {
+      "path": "assets/materials/blue_enamel/metallic_roughness_linear.png",
+      "size_bytes": 239353,
+      "sha256": "72f580d8b5b336ebc8ebb23243281a54c838b9b8e6d2c41c1d902eceff60ac83"
+    },
+    {
+      "path": "assets/materials/blue_enamel/normal_linear.png",
+      "size_bytes": 444053,
+      "sha256": "9a4c94a42b2e4ee1087b8cd7c2ea55120042496dadaf0f5fc45acb1fce956877"
+    },
+    {
+      "path": "assets/materials/blue_enamel/occlusion_linear.png",
+      "size_bytes": 51077,
+      "sha256": "432de1cf03e17ce969d4ca661c8851e0f865253c7cf287375d9ca960ec3fc835"
+    },
+    {
+      "path": "assets/materials/fine_concrete/base_color_srgb.png",
+      "size_bytes": 240886,
+      "sha256": "1d264f5a3f07d0f5bb34ea63ff92cd6f21e6b1b36883456aa66b021e0d3501b9"
+    },
+    {
+      "path": "assets/materials/fine_concrete/emissive_srgb.png",
+      "size_bytes": 3129,
+      "sha256": "87658cfaf8e619d7f15fe7179e5874c38663d3254302928d9c1e7eaacee0a9f4"
+    },
+    {
+      "path": "assets/materials/fine_concrete/metallic_roughness_linear.png",
+      "size_bytes": 141692,
+      "sha256": "8b588db1ca9e7db95834d1f47210b42804b7b4c0e80b4ec159c3fdc6f2eb0a9b"
+    },
+    {
+      "path": "assets/materials/fine_concrete/normal_linear.png",
+      "size_bytes": 487031,
+      "sha256": "567c8cb2e5e1d6b13223fe11ae63179d42ae0cdc3fbd5efca274663a6f602fca"
+    },
+    {
+      "path": "assets/materials/fine_concrete/occlusion_linear.png",
+      "size_bytes": 57452,
+      "sha256": "4d844fc38e32e0bfc192bdce9ca2bb8bf84317ed824f3d1a74d69ef6ea809c39"
+    },
+    {
+      "path": "assets/materials/glazed_ceramic/base_color_srgb.png",
+      "size_bytes": 190342,
+      "sha256": "91fed7384ec53a9a88bca23053e4d7b01e74e921420f2a91af23ebb43171f2a3"
+    },
+    {
+      "path": "assets/materials/glazed_ceramic/emissive_srgb.png",
+      "size_bytes": 3129,
+      "sha256": "87658cfaf8e619d7f15fe7179e5874c38663d3254302928d9c1e7eaacee0a9f4"
+    },
+    {
+      "path": "assets/materials/glazed_ceramic/metallic_roughness_linear.png",
+      "size_bytes": 122984,
+      "sha256": "a4a9e7326d463bf0bef815854b6e3605a32a6ab1a3824112a1f8646ffdd14256"
+    },
+    {
+      "path": "assets/materials/glazed_ceramic/normal_linear.png",
+      "size_bytes": 180116,
+      "sha256": "e3851b2e37ebf9d66f219451e93bb5439ff320aacbb120c069d0bb9f6d927e49"
+    },
+    {
+      "path": "assets/materials/glazed_ceramic/occlusion_linear.png",
+      "size_bytes": 21665,
+      "sha256": "c61ff961a4df161eaf8200db192fe6512ee27285b698b5aa98f20742e6d94b0f"
+    },
+    {
+      "path": "assets/materials/oak_wood/base_color_srgb.png",
+      "size_bytes": 115103,
+      "sha256": "903412c7e51db1c3809163827af7ea358a724f2ca6572c95dfdc055860b02bd2"
+    },
+    {
+      "path": "assets/materials/oak_wood/emissive_srgb.png",
+      "size_bytes": 3129,
+      "sha256": "87658cfaf8e619d7f15fe7179e5874c38663d3254302928d9c1e7eaacee0a9f4"
+    },
+    {
+      "path": "assets/materials/oak_wood/metallic_roughness_linear.png",
+      "size_bytes": 198098,
+      "sha256": "280470b45bd80446ae3dd8e0d18c69536ea2e31753c98b436f08e18cf07943a4"
+    },
+    {
+      "path": "assets/materials/oak_wood/normal_linear.png",
+      "size_bytes": 292753,
+      "sha256": "043e6e4d051d7691ef2f5bd88e2578dbddd1d9a81b85beb3ab8a3f36d2b02948"
+    },
+    {
+      "path": "assets/materials/oak_wood/occlusion_linear.png",
+      "size_bytes": 45542,
+      "sha256": "fb7a30f6b527211816edf94a84856dc3003a377683362418ab769049608c50a4"
+    },
+    {
+      "path": "assets/materials/rust_metal/base_color_srgb.png",
+      "size_bytes": 352587,
+      "sha256": "0705a76fe8b0a02f87a389caed0ce40a178161d46745b1383badd6c6a28565eb"
+    },
+    {
+      "path": "assets/materials/rust_metal/emissive_srgb.png",
+      "size_bytes": 3129,
+      "sha256": "87658cfaf8e619d7f15fe7179e5874c38663d3254302928d9c1e7eaacee0a9f4"
+    },
+    {
+      "path": "assets/materials/rust_metal/metallic_roughness_linear.png",
+      "size_bytes": 459018,
+      "sha256": "a4a1a665dbd820413be1467819c8a917d5fcc6a31572bb3948c5d488e2c25d68"
+    },
+    {
+      "path": "assets/materials/rust_metal/normal_linear.png",
+      "size_bytes": 427360,
+      "sha256": "7532311e761e93d5d9e8df5d56b53ef39da60ede8dff600a114f1e6117f7c9aa"
+    },
+    {
+      "path": "assets/materials/rust_metal/occlusion_linear.png",
+      "size_bytes": 76006,
+      "sha256": "32eec031b5e8d2cb06cc197e47fb7c08247afc4218fa28e3f13bde993c5fd954"
+    },
+    {
+      "path": "assets/meshes/plane_256x256.rmesh",
+      "size_bytes": 4743236,
+      "sha256": "5e5738957b8f6a1624ff2dff01233a0933dadfaab7c0668ceff5fb2c01938941"
+    },
+    {
+      "path": "assets/meshes/sphere_256x128.rmesh",
+      "size_bytes": 2377796,
+      "sha256": "7f2b66e4f93878a7a29c72561970980366ea496a2f070b7c72b2ceba532d308d"
+    },
+    {
+      "path": "assets/meshes/terrain_384x384.rmesh",
+      "size_bytes": 10653764,
+      "sha256": "95f691e7e54c5849fafcc81afcb99969b9972571d76f083eb1947666e82a1bc7"
+    },
+    {
+      "path": "assets/meshes/torus_256x64.rmesh",
+      "size_bytes": 1195076,
+      "sha256": "f1a70345dc9420d21895f6f40b525993c43c8f36533070a3a1dc0e1eee4f9389"
+    },
+    {
+      "path": "assets/previews/pbr-material-grid-alternate.png",
+      "size_bytes": 342847,
+      "sha256": "6cd89ba1cd0d084bda4115abc663ff976184a13e83d35620000430455523e92a"
+    },
+    {
+      "path": "assets/previews/pbr-material-grid.png",
+      "size_bytes": 331785,
+      "sha256": "6ed9bf494739bb66f3e3d99e3454ea67747541ded2c68b2e981eaa5e0756f9ff"
+    }
+  ]
+}

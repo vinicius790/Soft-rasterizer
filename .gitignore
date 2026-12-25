@@ -1,0 +1,50 @@
+# CMake and compiler outputs
+/build*/
+/cmake-build-*/
+/CMakeUserPresets.json
+/CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.pch
+
+# Generated output and local caches
+/dist/
+/output/
+/coverage/
+/logs/
+/stage/
+/.cache/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+# IDE metadata
+.vscode/
+.idea/
+.vs/
+
+# Rendered images are ignored by default; repository assets stay versioned.
+*.png
+!assets/
+!assets/*.png
+!assets/**/*.png
+!assets/*.obj
+!assets/**/*.obj
+!tests/fuzz/**/*.obj

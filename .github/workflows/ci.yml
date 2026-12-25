@@ -1,0 +1,128 @@
+name: C++ CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.os }} / ${{ matrix.configuration }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        configuration: [Debug, Release]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python for asset integrity checks
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify checked-in asset hashes
+        run: python tools/python/asset_manifest.py --check
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.configuration }} -DRASTER_ENABLE_WARNINGS=ON
+      - name: Build
+        run: cmake --build build --config ${{ matrix.configuration }} --parallel
+      - name: Test
+        run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
+
+  sanitizers:
+    name: Linux / AddressSanitizer + UBSan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DRASTER_ENABLE_SANITIZERS=ON
+      - name: Build
+        run: cmake --build build --parallel
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  thread-sanitizer:
+    name: Linux / ThreadSanitizer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure
+        run: cmake -S . -B build-tsan -DCMAKE_BUILD_TYPE=Debug -DRASTER_ENABLE_THREAD_SANITIZER=ON
+      - name: Build
+        run: cmake --build build-tsan --parallel
+      - name: Test concurrent render contexts and core regressions
+        run: ctest --test-dir build-tsan --output-on-failure
+
+  fuzz-smoke:
+    name: Clang / OBJ fuzz smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure
+        run: cmake -S . -B build-fuzz -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang++ -DRASTER_BUILD_FUZZERS=ON
+      - name: Build
+        run: cmake --build build-fuzz --parallel
+      - name: Fuzz OBJ corpus
+        run: ./build-fuzz/raster_obj_fuzzer tests/fuzz/corpus/obj -runs=1500 -max_len=4096
+      - name: Fuzz glTF JSON parser
+        run: ./build-fuzz/raster_json_fuzzer -runs=3000 -max_len=65536
+      - name: Fuzz image decoder
+        run: ./build-fuzz/raster_image_fuzzer -runs=1500 -max_len=1048576
+
+  meshoptimizer-upstream:
+    name: Linux / real meshoptimizer v1.3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Configure with pinned upstream dependency
+        run: cmake -S . -B build-meshopt -DCMAKE_BUILD_TYPE=Release -DRASTER_ENABLE_MESHOPTIMIZER=ON -DRASTER_MESHOPTIMIZER_FETCHCONTENT=ON -DRASTER_ENABLE_WARNINGS=ON
+      - name: Build against real meshoptimizer
+        run: cmake --build build-meshopt --parallel
+      - name: Run meshoptimizer integration and regression tests
+        run: ctest --test-dir build-meshopt --output-on-failure
+      - name: Install renderer and its optional dependency
+        run: cmake --install build-meshopt --prefix "$GITHUB_WORKSPACE/stage"
+      - name: Verify installed optional-dependency consumer
+        run: |
+          cmake -S tests/package_consumer -B build-consumer -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/stage"
+          cmake --build build-consumer --parallel
+          ctest --test-dir build-consumer --output-on-failure
+
+  package-consumer:
+    name: ${{ matrix.os }} / ${{ matrix.shared }} installed consumer
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        shared: [OFF, ON]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build and install library
+        shell: bash
+        run: |
+          cmake -S . -B build-package -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=${{ matrix.shared }} -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/stage"
+          cmake --build build-package --config Release --parallel
+          cmake --install build-package --config Release
+      - name: Configure, build and run an external CMake consumer
+        shell: bash
+        run: |
+          cmake -S tests/package_consumer -B build-consumer -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/stage"
+          cmake --build build-consumer --config Release --parallel
+          ctest --test-dir build-consumer -C Release --output-on-failure
+
+  clang-tidy:
+    name: Linux / clang-tidy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+      - name: Configure with clang-tidy
+        run: cmake -S . -B build-tidy -DCMAKE_BUILD_TYPE=Debug -DRASTER_ENABLE_CLANG_TIDY=ON -DRASTER_BUILD_BENCHMARKS=ON
+      - name: Build all first-party targets under clang-tidy
+        run: cmake --build build-tidy --parallel

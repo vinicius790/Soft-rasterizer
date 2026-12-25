@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(soft_raster_package_consumer LANGUAGES CXX)
+
+include(CTest)
+find_package(soft_raster 10.0.0 CONFIG REQUIRED)
+add_executable(soft_raster_package_consumer main.cpp)
+target_compile_features(soft_raster_package_consumer PRIVATE cxx_std_17)
+target_link_libraries(soft_raster_package_consumer PRIVATE raster::core)
+if(BUILD_TESTING)
+  add_test(NAME installed_package_consumer COMMAND soft_raster_package_consumer)
+endif()

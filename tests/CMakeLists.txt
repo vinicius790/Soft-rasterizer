@@ -1,0 +1,88 @@
+if(RASTER_BUILD_FUZZERS)
+  if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    message(FATAL_ERROR "RASTER_BUILD_FUZZERS requires Clang with libFuzzer support")
+  endif()
+  target_compile_options(raster_core PRIVATE -fsanitize=fuzzer-no-link,address,undefined -fno-omit-frame-pointer)
+  target_link_options(raster_core PUBLIC -fsanitize=address,undefined)
+
+  add_executable(raster_obj_fuzzer fuzz/fuzz_obj.cpp)
+  target_link_libraries(raster_obj_fuzzer PRIVATE raster::core)
+  target_compile_options(raster_obj_fuzzer PRIVATE -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer)
+  target_link_options(raster_obj_fuzzer PRIVATE -fsanitize=fuzzer,address,undefined)
+  raster_enable_target_warnings(raster_obj_fuzzer)
+
+  add_executable(raster_json_fuzzer fuzz/fuzz_json.cpp)
+  target_include_directories(raster_json_fuzzer PRIVATE "${PROJECT_SOURCE_DIR}/src")
+  target_compile_options(raster_json_fuzzer PRIVATE -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer)
+  target_link_options(raster_json_fuzzer PRIVATE -fsanitize=fuzzer,address,undefined)
+  raster_enable_target_warnings(raster_json_fuzzer)
+
+  add_executable(raster_image_fuzzer fuzz/fuzz_image.cpp)
+  target_link_libraries(raster_image_fuzzer PRIVATE raster::core)
+  target_compile_options(raster_image_fuzzer PRIVATE -fsanitize=fuzzer,address,undefined -fno-omit-frame-pointer)
+  target_link_options(raster_image_fuzzer PRIVATE -fsanitize=fuzzer,address,undefined)
+  raster_enable_target_warnings(raster_image_fuzzer)
+endif()
+
+if(NOT BUILD_TESTING)
+  return()
+endif()
+
+add_executable(raster_tests unit/test_math.cpp)
+target_link_libraries(raster_tests PRIVATE raster::core)
+raster_enable_target_warnings(raster_tests)
+add_test(NAME raster_core_regression COMMAND raster_tests)
+
+add_executable(resolve_tests unit/test_resolve.cpp)
+target_link_libraries(resolve_tests PRIVATE raster::core)
+raster_enable_target_warnings(resolve_tests)
+add_test(NAME framebuffer_resolve COMMAND resolve_tests)
+
+add_executable(feature_tests integration/test_features.cpp)
+target_link_libraries(feature_tests PRIVATE raster::core)
+raster_enable_target_warnings(feature_tests)
+add_test(NAME renderer_features COMMAND feature_tests)
+
+add_executable(professional_tests integration/test_professional.cpp)
+target_link_libraries(professional_tests PRIVATE raster::core)
+target_compile_definitions(professional_tests PRIVATE RASTER_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+raster_enable_target_warnings(professional_tests)
+add_test(NAME professional_renderer_systems COMMAND professional_tests)
+
+add_executable(gltf_tests integration/test_gltf.cpp)
+target_link_libraries(gltf_tests PRIVATE raster::core)
+target_compile_definitions(gltf_tests PRIVATE RASTER_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+raster_enable_target_warnings(gltf_tests)
+add_test(NAME gltf_asset_pipeline COMMAND gltf_tests)
+
+add_executable(obj_asset_tests integration/test_obj_asset.cpp)
+target_link_libraries(obj_asset_tests PRIVATE raster::core)
+target_compile_definitions(obj_asset_tests PRIVATE RASTER_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+raster_enable_target_warnings(obj_asset_tests)
+add_test(NAME obj_mtl_asset_pipeline COMMAND obj_asset_tests)
+
+if(RASTER_BUILD_ASSET_TOOLS)
+  file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/asset-test-output")
+  set(RASTER_ASSET_TEST_OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/asset-test-output/cube.rmesh")
+  add_executable(rmesh_file_tests integration/test_rmesh_file.cpp)
+  target_link_libraries(rmesh_file_tests PRIVATE raster::core)
+  raster_enable_target_warnings(rmesh_file_tests)
+  add_test(NAME asset_converter_obj_to_rmesh
+    COMMAND raster_assetc "${PROJECT_SOURCE_DIR}/assets/cube.obj" "${RASTER_ASSET_TEST_OUTPUT}")
+  add_test(NAME asset_converter_rmesh_roundtrip
+    COMMAND rmesh_file_tests "${RASTER_ASSET_TEST_OUTPUT}")
+  set_tests_properties(asset_converter_rmesh_roundtrip PROPERTIES DEPENDS asset_converter_obj_to_rmesh)
+endif()
+
+if(RASTER_ENABLE_MESHOPTIMIZER)
+  add_executable(mesh_optimization_tests integration/test_mesh_optimization.cpp)
+  target_link_libraries(mesh_optimization_tests PRIVATE raster::core)
+  raster_enable_target_warnings(mesh_optimization_tests)
+  add_test(NAME mesh_optimization COMMAND mesh_optimization_tests)
+endif()
+
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(Python3_Interpreter_FOUND)
+  add_test(NAME python_golden_fixture
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/python/test_golden.py")
+endif()
